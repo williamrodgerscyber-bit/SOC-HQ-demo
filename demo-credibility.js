@@ -26,9 +26,7 @@
     "/my-lab/blue-team",
     "/my-lab/purple-team",
     "/my-lab/management",
-    "/soc-analyst/shift-mode",
     "/soc-analyst/study-mode",
-    "/soc-analyst/my-cases",
     "/detection-engineering/backlog",
     "/detection-engineering/library",
     "/detection-engineering/tests",
@@ -85,8 +83,11 @@
     "/knowledge-center/runbooks": "Runbooks"
   };
 
-  /* These three are in PLANNED for the sidebar label, but they actually
-     work in the demo, so the visible list must not call them planned. */
+  /* Screens that actually work in the demo, so the visible list shows them
+     under "Available in this demo" instead of "Designed · Not Implemented".
+     Shift Mode and My Cases render real components. The Situation Room is
+     still listed in PLANNED above and is filtered out of the planned group
+     here; it is not relabelled by this change. */
   var AVAILABLE = ["/soc-analyst/shift-mode", "/soc-analyst/my-cases", "/situation-room"];
 
   var BASE = "/SOC-HQ-demo/";
