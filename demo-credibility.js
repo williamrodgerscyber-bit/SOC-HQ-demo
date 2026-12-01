@@ -281,10 +281,18 @@
      /knowledge-center stays highlighted on /knowledge-center/cheat-sheets.
      Keep exactly one active entry, the one for the current route. */
   function enforceSingleActive(links, route) {
+    /* A /knowledge-center/* page with no sidebar item of its own (most
+       collections are hidden in the demo) highlights Knowledge Center. */
+    var target = route;
+    var hasOwn = false;
+    for (var j = 0; j < links.length; j++) {
+      if (routeOf(links[j].pathname || links[j].getAttribute("href") || "") === route) hasOwn = true;
+    }
+    if (!hasOwn && route.indexOf("/knowledge-center/") === 0) target = "/knowledge-center";
     for (var i = 0; i < links.length; i++) {
       var link = links[i];
       var linkRoute = routeOf(link.pathname || link.getAttribute("href") || "");
-      if (linkRoute === route) {
+      if (linkRoute === target) {
         if (!link.classList.contains("active")) link.classList.add("active");
         link.setAttribute("aria-current", "page");
       } else {
