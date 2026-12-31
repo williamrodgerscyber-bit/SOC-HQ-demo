@@ -39,6 +39,7 @@ First proof case focus: **Password Spraying (MITRE ATT&CK T1110.003)** — separ
 | Manual Purple | Later | Put attack and defense together: state expected telemetry, run the technique, check Logged / Alerted / Triaged, find the gap, fix it, and retest. |
 | Automated Purple | Later | Schedule validation and track coverage gaps over time, while I still investigate and choose every disposition manually. |
 | Bug Bounty | Later, after the website is going | Practice authorized, in-scope web testing and reporting only after the SOC foundation is solid. |
+| Wireshark / PCAP | Later, Tier 2 investigation pivot | Pivot from a Splunk alert/case to packet evidence and back: confirm protocols, sessions, payload indicators, and what packets do not prove. Tier 1 learns when to escalate/request PCAP; Tier 2 uses it in investigation; Tier 3 uses deeper protocol/forensic analysis. |
 | Detection Engineering | Later | Turn proven investigations into tested, tuned detections after Tier 1/2/3 analyst foundations. |
 | Python / Automation | Later | Automate repetitive analyst work after I can do the procedure manually and explain it. |
 
@@ -70,6 +71,7 @@ Status labels in the demo govern. A screen being visible does not mean the live-
 
 - Splunk search and alert investigation
 - Windows Security logs and Sysmon telemetry
+- Wireshark / PCAP pivot at Tier 2 investigation level
 - MITRE ATT&CK mapping
 - Evidence-based triage and benign-explanation rule-out
 - Ticket writing, escalation, and clear 5Ws handoff
